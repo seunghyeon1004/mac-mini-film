@@ -38,10 +38,10 @@ downloads no model. You make the plate with any inpainting tool.
 
 ## Numbers
 
-![Illustration of four Mac minis on a desk, each pair joined by its own cable](media/rig.jpg)
+![Illustration of four Mac minis seen from behind, their Thunderbolt ports joined pair by pair](media/rig.jpg)
 
-*Illustration, generated: the layout is the real one (four Mac minis, a cable between every pair,
-six in all), the picture is not a photo of the actual desk.*
+*Illustration, generated: the wiring is the real one (four Mac minis, each using its three Thunderbolt
+ports for a cable to every other one, six cables in all); the picture is not a photo of the actual desk.*
 
 
 - **A 50 GB model on 24 GB Macs, and streaming was free.** The text encoder (25 GB) and the DiT
