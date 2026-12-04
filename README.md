@@ -1,6 +1,6 @@
 # The City Without Time: a 2½-minute film made on four Mac minis
 
-A dialogue-free fantasy short, generated locally with the MiniMax H3 video model on four
+A dialogue-free fantasy short, AI-generated locally with the MiniMax H3 video model on four
 Mac mini M4 Pro (24 GB each) cabled together with Thunderbolt 5. A 50 GB model on 24 GB machines,
 no cloud GPU, rendered between 00:30 and about 05:00, eight to ten shots a night.
 
@@ -119,4 +119,4 @@ download them.
 
 Code and notes: MIT. mmh3 is (c) Yoshimasa Niwa, MIT; only a patch to it is included, no mmh3 source.
 The film, its frames and the images in `media/` and `film/refs/`: (c) 2026 Seunghyeon, all rights
-reserved. The MiniMax H3 model license applies to the model and its weights.
+reserved. The MiniMax H3 model license applies to the model and its weights; see `NOTICE`. Powered by MiniMax H3.
