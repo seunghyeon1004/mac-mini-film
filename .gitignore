@@ -1,0 +1,6 @@
+rig/config.sh
+film/shots/
+takes/
+*.mp4
+.DS_Store
+__pycache__/

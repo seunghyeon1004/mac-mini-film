@@ -1,0 +1,38 @@
+diff --git a/crates/mmh3-metal/src/dit.rs b/crates/mmh3-metal/src/dit.rs
+index 60d74d1..c3f8308 100644
+--- a/crates/mmh3-metal/src/dit.rs
++++ b/crates/mmh3-metal/src/dit.rs
+@@ -157,7 +157,12 @@ impl MetalDit {
+                     .map(|layer| refiner + layer),
+             )
+             .collect();
+-        let stream = Stream::new("DiT blocks", files, units, give_up);
++        let mut stream = Stream::new("DiT blocks", files, units, give_up);
++        // Local patch: with MMH3_DIT_KEEP_NONE=1 no block stays resident; every block streams from the SSD.
++        // --vram-budget then only caps memory, and spare memory is not filled with blocks that push other apps into swap.
++        if std::env::var("MMH3_DIT_KEEP_NONE").is_ok_and(|v| v == "1") {
++            stream.keep_none();
++        }
+         Self::from_weights(weights, config, Some(stream))
+     }
+ 
+diff --git a/src/generation.rs b/src/generation.rs
+index 8661eb9..2c8dc06 100644
+--- a/src/generation.rs
++++ b/src/generation.rs
+@@ -1597,6 +1597,15 @@ fn shard_target(
+             },
+         )
+         .collect();
++    // Local patch (2026-11-19): MMH3_RANK_SCALE="0.5,1,1,1" multiplies each rank's
++    // measured weight, in rank order, so a busy machine (the leader that also encodes and decodes)
++    // can take a smaller share. Missing or unparsable entries count as 1.
++    let scale: Vec<f64> = std::env::var("MMH3_RANK_SCALE")
++        .ok()
++        .map(|v| v.split(',').map(|x| x.trim().parse::<f64>().ok().filter(|f| *f > 0.0).unwrap_or(1.0)).collect())
++        .unwrap_or_default();
++    let products: Vec<f64> = products.iter().enumerate().map(|(i, w)| w * scale.get(i).copied().unwrap_or(1.0)).collect();
++    let attentions: Vec<f64> = attentions.iter().enumerate().map(|(i, w)| w * scale.get(i).copied().unwrap_or(1.0)).collect();
+     let shard = if measured.iter().all(Option::is_some) && ranks > 0 {
+         let say = |what: &str, weights: &[f64]| {
+             format!(
