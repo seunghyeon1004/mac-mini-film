@@ -1,3 +1,7 @@
+Patch against github.com/niw/mmh3 at commit cf3826b.
+mmh3 is MIT licensed, Copyright (c) 2026 Yoshimasa Niwa. This patch is offered under the same MIT terms.
+Apply with: git apply mmh3-local.patch
+
 diff --git a/crates/mmh3-metal/src/dit.rs b/crates/mmh3-metal/src/dit.rs
 index 60d74d1..c3f8308 100644
 --- a/crates/mmh3-metal/src/dit.rs

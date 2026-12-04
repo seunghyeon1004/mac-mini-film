@@ -95,6 +95,9 @@ You need:
   name says "comfyui" because that is the format it ships in; ComfyUI itself is not used.
 - A Thunderbolt cable between every pair of Macs, with Thunderbolt Bridge off.
 
+The worker has no authentication. Only ever let it listen on a direct Thunderbolt link address, never on
+a LAN or Wi-Fi address.
+
 Then:
 1. Copy `rig/config.example.sh` to `rig/config.sh` and edit it.
 2. Run `rig/hosts.sh` on each Mac.
@@ -114,4 +117,6 @@ download them.
 
 ## License
 
-Code and notes: MIT. The film and its images are not covered by that license.
+Code and notes: MIT. mmh3 is (c) Yoshimasa Niwa, MIT; only a patch to it is included, no mmh3 source.
+The film, its frames and the images in `media/` and `film/refs/`: (c) 2026 Seunghyeon, all rights
+reserved. The MiniMax H3 model license applies to the model and its weights.

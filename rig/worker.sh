@@ -1,6 +1,8 @@
 #!/bin/bash
 # Start a worker on this Mac, listening only on its Thunderbolt address, and restart it if it exits.
 #
+# The worker has no authentication: listen only on a direct Thunderbolt link address, never on LAN or Wi-Fi.
+#
 # Run it from Terminal.app, not over ssh: a process started over ssh has no Local Network
 # permission on macOS, and its connections to the other workers fail with "No route to host".
 #
