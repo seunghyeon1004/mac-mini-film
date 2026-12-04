@@ -16,9 +16,13 @@ let files = try FileManager.default.contentsOfDirectory(atPath: inDir.path).filt
 func area(_ buf: CVPixelBuffer) -> Int {
     CVPixelBufferLockBaseAddress(buf, .readOnly); defer { CVPixelBufferUnlockBaseAddress(buf, .readOnly) }
     let w = CVPixelBufferGetWidth(buf), h = CVPixelBufferGetHeight(buf), rb = CVPixelBufferGetBytesPerRow(buf)
-    let p = CVPixelBufferGetBaseAddress(buf)!.assumingMemoryBound(to: UInt8.self)
+    // The mask is one 32-bit float per pixel (OneComponent32Float), rows padded to rb bytes.
+    let p = CVPixelBufferGetBaseAddress(buf)!
     var n = 0
-    for y in 0..<h { for x in 0..<w where p[y * rb + x] > 127 { n += 1 } }
+    for y in 0..<h {
+        let row = (p + y * rb).assumingMemoryBound(to: Float32.self)
+        for x in 0..<w where row[x] > 0.5 { n += 1 }
+    }
     return n
 }
 

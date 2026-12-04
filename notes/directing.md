@@ -1,7 +1,7 @@
 # Directing MiniMax H3: what worked and what did not
 
-Only what was checked on real renders (two 30-second tests and one 2½-minute film, about 60 clips).
-Each clip is 5 seconds. Shot numbers refer to `film/shotlist.txt`.
+Only what was checked on real renders (82 clips: two 30-second tests, benchmarks and one 2½-minute film).
+Film clips are 5 seconds. Shot numbers refer to `film/shotlist.txt`.
 
 ## Works
 

@@ -1,4 +1,4 @@
-#!/opt/homebrew/bin/python3.11
+#!/usr/bin/env python3
 """The City Without Time: edit assembly. Draws the title cards, encodes every segment the same way
 (960x544, 24 fps, 48 kHz stereo) and concatenates them into picture.mp4. Music is mixed afterwards.
 Usage: python3 build.py   (expects ../takes/clip-N.mp4, optional fixed/clip-N.mp4 overrides)"""
@@ -73,7 +73,7 @@ for n, (kind, val, dur, ss, fi, fo) in enumerate(EDL):
              '-vf', vf, '-shortest'] + ENC + [out])
     elif kind == 'still':
         # a still frame with a very slow push-in (upscale first so zoompan does not stair-step)
-        src = os.path.join(HERE, '..', 'refs', val, 'image.png'); nf = int(dur * FPS)
+        src = os.path.join(HERE, 'refs', val, 'image.png'); nf = int(dur * FPS)
         vf = (f'scale=3840:-1,zoompan=z=\'1+0.07*on/{nf}\':x=\'iw/2-(iw/zoom/2)\':y=\'ih/2-(ih/zoom/2)\':'
               f'd={nf}:s={W}x{H}:fps={FPS},format=yuv420p')
         run(['-loop', '1', '-i', src, '-f', 'lavfi', '-t', str(dur), '-i', 'anullsrc=r=48000:cl=stereo',

@@ -26,5 +26,5 @@ ffmpeg -nostdin -v error -y -loop 1 -framerate "$FPS" -i "$PLATE" -framerate "$F
   -framerate "$FPS" -i "$W/m/%04d.png" -i "$CLIP" -filter_complex \
   "[2:v]format=gray,scale=${SIZE/x/:},lutyuv=y='clip((val-90)*2.2,0,255)',erosion,gblur=sigma=1[mk];
    [0:v]scale=${SIZE/x/:}[bg];[1:v][mk]alphamerge[fg];[bg][fg]overlay=shortest=1,format=yuv420p[v]" \
-  -map "[v]" -map '3:a?' -c:v libx264 -crf 14 -c:a copy -shortest "$OUT"
+  -map "[v]" -map '3:a?' -c:v libx264 -crf 14 -c:a copy "$OUT"
 echo "wrote $OUT"

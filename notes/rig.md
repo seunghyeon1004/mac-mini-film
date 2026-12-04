@@ -19,14 +19,18 @@ Lessons from November 2026, measured on four Mac mini M4 Pro (24 GB each) runnin
 
 ## Network
 
-- **The bottleneck is the cable, not the GPU.** The data exchanged in one step took 499 s over 1 GbE
-  and 8 s over a direct Thunderbolt 5 cable: about 60 times faster.
+- **Over 1 GbE the cable is the bottleneck.** The data exchanged in one step took 499 s over 1 GbE
+  and 8 s over a direct Thunderbolt 5 cable, about 60 times faster. Over Thunderbolt 5 it stops being
+  the bottleneck.
 
 | Link | Round trip | 512 MiB both ways | One step's exchange (23.5 GB) |
 |---|---|---|---|
 | Loopback | 0.04 ms | 5.20 GB/s | 9.65 s |
 | 1 GbE | 2.0 ms | 0.09 GB/s | 499.57 s |
 | Thunderbolt 5, direct cable | 0.06 to 0.12 ms | 4.81 to 5.70 GB/s | 8.13 s |
+
+Loopback is not faster than the cable here. Both ends of that probe ran on the same Mac, sharing
+its CPU and memory bandwidth, which is the likely reason.
 
 - **Give workers names, and let each Mac resolve them its own way.** The leader passes worker
   addresses to the other workers exactly as written. With six cables and a subnet per pair, the same
@@ -42,7 +46,15 @@ Lessons from November 2026, measured on four Mac mini M4 Pro (24 GB each) runnin
 
 ## Speed
 
-One 5-second clip (124 frames), 672x384, 4 steps:
+A 3-second test clip (73 frames), 672x384, 4 steps:
+
+| Setup | Clip to MP4 |
+|---|---|
+| 1 Mac | 338.2 s |
+| 2 Macs | 209.0 s |
+| 3 Macs | 164.8 s |
+
+A 5-second clip (124 frames, 5.17 s), 672x384, 4 steps:
 
 | Setup | Clip to MP4 | Notes |
 |---|---|---|

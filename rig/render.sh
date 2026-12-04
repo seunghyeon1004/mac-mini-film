@@ -22,15 +22,24 @@ gate(){   # returns when it is safe to start a clip; sets UP to the reachable wo
   local last=""
   while :; do
     local busy="" hm; hm=$(date +%H%M)
-    (( 10#$hm < 10#$START_FROM || 10#$hm >= 10#$START_UNTIL )) && busy="outside the start window $START_FROM-$START_UNTIL"
+    local f=$((10#$START_FROM)) u=$((10#$START_UNTIL)) t=$((10#$hm)) out=0
+    if (( f <= u )); then (( t < f || t >= u )) && out=1; else (( t < f && t >= u )) && out=1; fi   # window may cross midnight
+    (( out )) && busy="outside the start window $START_FROM-$START_UNTIL"
     if [ -z "$busy" ]; then
-      UP=""; for w in $WORKERS; do nc -z -G 3 "$w" "$MMH3_PORT" 2>/dev/null && UP+=" $w"; done
+      UP=""; for w in $WORKERS; do nc -z -G 3 "$w" "$MMH3_PORT" < /dev/null 2>/dev/null && UP+=" $w"; done
+      # Workers exchange data directly, so the leader reaching each one is not enough:
+      # if the cable between two reachable workers is down, drop one of them (peer_ok in config.sh).
+      local a b; for a in $UP; do for b in $UP; do
+        [[ "$a" < "$b" ]] || continue
+        [[ "$UP" == *" $a"* && "$UP" == *" $b"* ]] || continue
+        peer_ok "$a" "$b" || { log "link $a-$b down, leaving $a out"; UP=${UP/ $a/}; }
+      done; done
       (( $(echo $UP | wc -w) < 2 )) && busy="only${UP:- no} workers reachable, check the cables"
     fi
     if [ -z "$busy" ]; then   # macOS memory pressure: 1 normal, 2 warning, 4 critical
       local q='sysctl -n kern.memorystatus_vm_pressure_level' lv
       lv=$(eval "$q"); (( lv > 1 )) && busy="leader under memory pressure ($lv)"
-      for h in $WORKER_SSH; do
+      for w in $UP; do h=$(ssh_for "$w"); [ -z "$h" ] && continue
         lv=$(ssh -n -o ConnectTimeout=5 "$h" "$q" 2>/dev/null); [ -n "$lv" ] && (( lv > 1 )) && busy="$h under memory pressure ($lv)"
       done
     fi
@@ -39,9 +48,8 @@ gate(){   # returns when it is safe to start a clip; sets UP to the reachable wo
   done
 }
 
-i=0
-for P in $(ls "$SHOTS"/p*.txt | sort -V); do
-  i=$((i+1)); OUT=$RUN/clip-$i.mp4
+ls "$SHOTS"/p*.txt | sort -V | while IFS= read -r P; do
+  i=$(basename "$P" .txt); i=$((10#${i#p})); OUT=$RUN/clip-$i.mp4   # clip-N keeps the number of pNN
   [ -s "$OUT" ] && { log "clip $i exists, skipped"; continue; }
   gate
   REFS=""; first=$(head -1 "$P"); PROMPT=$RUN/prompt-$i.txt
@@ -73,5 +81,5 @@ for P in $(ls "$SHOTS"/p*.txt | sort -V); do
   log "clip $i done rc=$RC in $(( $(date +%s) - T0 ))s"
   (( RC != 0 )) && { log "giving up, see $RUN/clip-$i.log"; exit 1; }
   sleep "$COOL"
-done
+done || exit 1
 log "all clips rendered in $RUN"

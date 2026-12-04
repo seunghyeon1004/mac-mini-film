@@ -2,7 +2,8 @@
 # Run every minute (launchd or cron) on every Mac. Writes one line to linkwatch.log only when the state
 # of its own Thunderbolt links changes. Comparing the logs of two Macs tells a bad cable from a bad Mac:
 # if both ends record the drop at the same minute, it is the cable or the port.
-# Assumes the 10.77.<pair>.<node> addressing from config.example.sh.
+# Assumes the 10.77.<pair>.<node> addressing from config.example.sh, with single-digit node numbers
+# (up to nine Macs).
 LOG=${LOG:-$HOME/linkwatch.log}; ST=${ST:-$HOME/.linkwatch.state}
 cur=""
 for i in en2 en3 en4 en5 en6 en7; do
