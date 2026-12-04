@@ -38,6 +38,12 @@ downloads no model. You make the plate with any inpainting tool.
 
 ## Numbers
 
+![Illustration of four Mac minis on a desk, each pair joined by its own cable](media/rig.jpg)
+
+*Illustration, generated: the layout is the real one (four Mac minis, a cable between every pair,
+six in all), the picture is not a photo of the actual desk.*
+
+
 - **A 50 GB model on 24 GB Macs, and streaming was free.** The text encoder (25 GB) and the DiT
   (20 GB) take turns, and the DiT streams from the SSD block by block. Streaming every block was no
   slower than keeping 14 GB resident (324 s against 330 s), and it ended the swapping.
