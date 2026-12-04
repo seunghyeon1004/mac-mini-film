@@ -38,9 +38,9 @@ downloads no model. You make the plate with any inpainting tool.
 
 ## Numbers
 
-![Illustration of four Mac minis seen from behind, their Thunderbolt ports joined pair by pair](media/rig.jpg)
+<p><img src="media/rig-front.jpg" width="49%" alt="Illustration of the four Mac minis from the front"> <img src="media/rig.jpg" width="49%" alt="Illustration of the four Mac minis from behind, their Thunderbolt ports joined pair by pair"></p>
 
-*Illustration, generated: the wiring is the real one (four Mac minis, each using its three Thunderbolt
+*Illustrations, generated, front and back: the wiring is the real one (four Mac minis, each using its three Thunderbolt
 ports for a cable to every other one, six cables in all); the picture is not a photo of the actual desk.*
 
 
